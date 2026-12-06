@@ -175,13 +175,72 @@
       display: none;
     }
 
+    /* ===== Top call / book bar ===== */
+    .top-call-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1002;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: #1a2218;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.45);
+    }
+
+    .top-call-bar .call-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    .top-call-bar .call-link svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+    }
+
+    .top-call-bar .call-link:hover {
+      color: #f5d77d;
+    }
+
+    .top-call-bar .call-book {
+      display: inline-block;
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      background: #e6c15a;
+      color: #1a2218;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s;
+    }
+
+    .top-call-bar .call-book:hover {
+      background: #f5d77d;
+    }
+
+    .direct-booking-ticker.top-offer {
+      top: 48px;
+    }
+
     body #navbar {
-      top: 52px;
+      top: 100px;
     }
 
     .offer-scrolled #navbar,
     .ticker-closed #navbar {
-      top: 0;
+      top: 48px;
     }
 
     .ticker-closed .direct-booking-ticker {
@@ -1299,6 +1358,15 @@
       .about-grid,
       .contact-grid {
         grid-template-columns: 1fr;
+      }
+
+      .contact-grid>*,
+      .contact-item>* {
+        min-width: 0;
+      }
+
+      .contact-item {
+        overflow-wrap: anywhere;
       }
 
       .nainital-img-wrap {
@@ -2469,6 +2537,18 @@
 </head>
 
 <body>
+  <div class="top-call-bar">
+    <a href="tel:+919286448739" class="call-link" aria-label="Call Hotel Sudarshan at +91 92864 48739">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>+91 92864 48739</span>
+    </a>
+    <a href="#rooms" class="call-book">Book Now</a>
+  </div>
+
   <div class="direct-booking-ticker top-offer" role="note" aria-label="Direct booking offer">
     <div class="ticker-track">
       <span>★ &nbsp; Book direct with Hotel Sudarshan and get 10% OFF &nbsp; ★ &nbsp;&nbsp; ★ &nbsp; Book direct with
@@ -2521,7 +2601,6 @@
       <a href="#reviews">Reviews</a>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
-      <a href="#rooms" class="btn btn-gold">Book Now</a>
     </div>
     <div class="hamburger" id="hamburger" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -2537,7 +2616,6 @@
     <a href="#rooms" class="mobile-link">rooms</a>
     <a href="#gallery" class="mobile-link">Gallery</a>
     <a href="#contact" class="mobile-link">Contact</a>
-    <a href="#rooms" class="btn btn-gold mobile-link">Book Now</a>
   </div>
 
 
